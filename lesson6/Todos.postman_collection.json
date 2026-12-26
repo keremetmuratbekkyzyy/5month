@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Todos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "todoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET — список задач",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/todos"
+      },
+      "response": []
+    },
+    {
+      "name": "POST — создать задачу",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/todos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Сделать домашнее задание\",\n  \"description\": \"Изучить React Query\",\n  \"completed\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set(\"todoId\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET — одна задача",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/todos/{{todoId}}"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT — редактировать задачу",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/todos/{{todoId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Домашнее задание\",\n  \"description\": \"Повторить все запросы\",\n  \"completed\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH — выполнить задачу",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/todos/{{todoId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"completed\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE — удалить задачу",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/todos/{{todoId}}"
+      },
+      "response": []
+    }
+  ]
+}
